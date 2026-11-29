@@ -403,7 +403,7 @@ export default function App() {
             value={apiBaseInput}
             onChange={e => setApiBaseInput(e.target.value)}
             className="w-full bg-surface border border-tvgray rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-primary transition-colors"
-            placeholder="https://your-backend.com/tv-simulator"
+            placeholder="https://xxxx.ngrok-free.app/tv-simulator"
           />
           <p className="text-muted text-xs mt-1">In dev mode the Vite proxy is used automatically. Set this only for production (Vercel).</p>
           <div className="flex gap-2 mt-3">

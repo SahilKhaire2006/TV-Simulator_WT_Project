@@ -6,6 +6,8 @@ A full-stack, production-grade broadcast simulation platform featuring:
 - **Multi-client TV player** (HTML5 `<video>` + HLS.js via JSP)
 - **PWA Remote Control** (React 18 + Vite 5 + Tailwind CSS)
 
+🌐 **Live Remote Control (Vercel):** https://tv-simulator-wt-project-xiha.vercel.app
+
 ---
 
 ## 🆕 Features
