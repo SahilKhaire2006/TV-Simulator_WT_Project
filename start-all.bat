@@ -1,29 +1,44 @@
 @echo off
 setlocal
 echo ============================================================
-echo   Starting Virtual Television Broadcast Simulator
-echo   Launching Backend (8085) and Frontend Remote (5173)...
+echo   TV Broadcast Simulator - Start Everything
 echo ============================================================
+echo.
 
-REM 1. Start Tomcat 10 Backend in a new window
-echo [1/3] Checking Backend Server on port 8085...
-start "TV Simulator - Tomcat Backend (Port 8085)" cmd /k call "%~dp0run-backend.bat"
+REM ── Step 1: Build backend if WAR is missing ──────────────────
+if not exist "%~dp0backend\target\tv-broadcast-simulator.war" (
+    echo [1/4] WAR not found - building backend first...
+    call "%~dp0build-backend.bat"
+) else (
+    echo [1/4] WAR already built - skipping build.
+)
 
-REM 2. Start React Vite Remote in a new window
-timeout /t 2 /nobreak >nul
-echo [2/3] Checking React PWA Remote on port 5173...
-start "TV Simulator - Vite Remote (Port 5173)" cmd /k call "%~dp0run-frontend.bat"
+REM ── Step 2: Start Tomcat backend ─────────────────────────────
+echo [2/4] Starting Tomcat backend on port 8085...
+start "Tomcat Backend - Port 8085" cmd /k call "%~dp0run-backend.bat"
 
-REM 3. Wait for backend to be ready
-echo [3/3] Waiting for servers to initialize...
-timeout /t 5 /nobreak >nul
+REM ── Step 3: Start React frontend ─────────────────────────────
+echo [3/4] Starting React PWA Remote on port 5173...
+timeout /t 3 /nobreak >nul
+start "React Remote - Port 5173" cmd /k call "%~dp0run-frontend.bat"
 
-echo Opening TV Client and Remote in browser...
+REM ── Step 4: Wait and open browsers ───────────────────────────
+echo [4/4] Waiting 15 seconds for servers to start...
+timeout /t 15 /nobreak >nul
+
+echo.
+echo Opening browsers...
+start http://localhost:8085/tv-simulator/
+start http://localhost:8085/tv-simulator/client-player.jsp
 start http://localhost:8085/tv-simulator/client-player.jsp
 start http://localhost:5173/
 
+echo.
 echo ============================================================
-echo   Both servers are now running!
-echo   - TV Client:   http://localhost:8085/tv-simulator/client-player.jsp
-echo   - Remote App:  http://localhost:5173/
+echo   ALL SERVERS RUNNING
+echo   Admin Dashboard :  http://localhost:8085/tv-simulator/
+echo   TV Client (x2)  :  http://localhost:8085/tv-simulator/client-player.jsp
+echo   PWA Remote      :  http://localhost:5173/
+echo   Default login   :  admin / admin123
 echo ============================================================
+pause
